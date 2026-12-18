@@ -1,0 +1,158 @@
+[
+  {
+    "id": "intentions-1",
+    "keywords": ["intentions", "deeds", "niyyah", "actions are judged"],
+    "claimTitle": "Actions are judged by intentions",
+    "summary": "This is one of the most foundational and authentic Hadiths in Islam. The Prophet ﷺ stated that actions are judged only by intentions, and every person will get what they intended.",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 1",
+      "Sahih Muslim — Hadith 1907"
+    ],
+    "sanadNote": "Authentic (Sahih) chain narrated by Umar ibn al-Khattab (may Allah be pleased with him)."
+  },
+  {
+    "id": "cleanliness-2",
+    "keywords": ["cleanliness", "purity", "half of faith", "tahur", "iman"],
+    "claimTitle": "Cleanliness / Purity is half of faith",
+    "summary": "This narration is authentic. In Sahih Muslim, the Prophet ﷺ stated: 'Purity (At-Tahur) is half of faith (Iman).'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih Muslim — Book 2, Hadith 432 (Hadith 223)",
+      "SahihFinder WIKI — Purification & Iman Index"
+    ],
+    "sanadNote": "Sahih chain narrated via Abu Malik al-Ash'ari."
+  },
+  {
+    "id": "china-3",
+    "keywords": ["china", "seek knowledge even unto china"],
+    "claimTitle": "Seek knowledge even unto China",
+    "summary": "While seeking knowledge is strongly emphasized in authentic Islamic texts, this specific wording ('even unto China') is widely graded as weak (Da'if) or fabricated (Mawdu') by classical Hadith scholars.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "Ibn al-Jawzi — Al-Mawdu'at (The Fabricated Hadiths)",
+      "Al-Albani — Da'if al-Jami' (Graded Da'if / Mawdu')"
+    ],
+    "sanadNote": "Chain contains narrators deemed unreliable by Al-Bukhari and Ibn Hibban. Use Sahih Muslim 2699 for authentic virtues of seeking knowledge."
+  },
+  {
+    "id": "anger-4",
+    "keywords": ["angry", "anger", "strong", "wrestler", "controls himself"],
+    "claimTitle": "The strong person is one who controls anger",
+    "summary": "This narration is authentic. The Prophet ﷺ explained that true strength is not in physical wrestling, but in controlling oneself during a fit of anger.",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 6114",
+      "Sahih Muslim — Hadith 2609"
+    ],
+    "sanadNote": "Agreed upon (Muttafaqun Alayh) via Abu Hurayrah."
+  },
+  {
+    "id": "paradise-mothers-5",
+    "keywords": ["paradise", "heaven", "mother", "feet", "mothers"],
+    "claimTitle": "Paradise lies under the feet of mothers",
+    "summary": "The famous wording 'Paradise lies under the feet of mothers' has a weak chain, though an authentic narration conveys the exact same meaning: 'Stay with her (your mother), for Paradise is at her feet.'",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "Sunan an-Nasa'i — Hadith 3104 (Graded Hasan/Sahih)",
+      "Sunan Ibn Majah — Hadith 2781"
+    ],
+    "sanadNote": "The popular short phrasing is weak (Da'if), so cite the authentic narration from Jahimah in Sunan an-Nasa'i instead."
+  },
+  {
+    "id": "smile-charity-6",
+    "keywords": ["smile", "charity", "sadaqah", "brother"],
+    "claimTitle": "Smiling at your brother is charity",
+    "summary": "This narration is authentic. The Prophet ﷺ said: 'Your smiling in the face of your brother is charity (Sadaqah) for you.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Jami' at-Tirmidhi — Hadith 1956",
+      "Sahih Ibn Hibban — Hadith 474"
+    ],
+    "sanadNote": "Graded Sahih by Al-Albani and Hasan Gharib by At-Tirmidhi, narrated by Abu Dharr."
+  },
+  {
+    "id": "rajab-fasting-7",
+    "keywords": ["rajab", "fasting in rajab", "month of rajab"],
+    "claimTitle": "Specific rewards for fasting specific days in Rajab",
+    "summary": "While Rajab is one of the four sacred months in Islam, classical scholars like Ibn Hajar al-Asqalani confirmed there are no authentic Hadiths specifying special rewards for fasting on particular days of Rajab.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "Ibn Hajar al-Asqalani — Tabyin al-'Ajab bima Warada fi Fadl Rajab",
+      "Ibn al-Qayyim — Al-Manar al-Munif"
+    ],
+    "sanadNote": "Narrations promising specific palaces in Paradise for fasting certain days of Rajab are graded fabricated (Mawdu')."
+  },
+  {
+    "id": "difference-mercy-8",
+    "keywords": ["difference of opinion", "ummah", "mercy", "disagreement"],
+    "claimTitle": "Difference of opinion in my Ummah is a mercy",
+    "summary": "This popular quote is widely attributed to the Prophet ﷺ, but Hadith scholars confirm it has no authentic chain of narration (Sanad) tracing back to him.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "Al-Albani — Silsilat al-Ahadith ad-Da'ifah (Hadith 57)",
+      "As-Suyuti — Al-Jami' as-Saghir (noted no chain found)"
+    ],
+    "sanadNote": "No Sanad exists for this wording; scholars note it may have originated from early jurists discussing legal flexibility."
+  },
+  {
+    "id": "speak-good-silent-9",
+    "keywords": ["speak good", "silent", "last day", "believes in allah"],
+    "claimTitle": "Speak good or remain silent",
+    "summary": "This narration is authentic. The Prophet ﷺ said: 'Whoever believes in Allah and the Last Day, let him speak good or remain silent.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 6018",
+      "Sahih Muslim — Hadith 47"
+    ],
+    "sanadNote": "Agreed upon (Muttafaqun Alayh) via Abu Hurayrah."
+  },
+  {
+    "id": "love-brother-10",
+    "keywords": ["love for his brother", "loves for himself", "true believer"],
+    "claimTitle": "Love for your brother what you love for yourself",
+    "summary": "This narration is authentic. The Prophet ﷺ said: 'None of you truly believes until he loves for his brother what he loves for himself.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 13",
+      "Sahih Muslim — Hadith 45"
+    ],
+    "sanadNote": "Agreed upon (Muttafaqun Alayh) via Anas ibn Malik."
+  },
+  {
+    "id": "ramadan-first-person-11",
+    "keywords": ["first to inform", "ramadan", "hellfire", "haram"],
+    "claimTitle": "Whoever is first to inform others of Ramadan, Hellfire is forbidden for them",
+    "summary": "Viral WhatsApp and social media messages claiming that sharing the Ramadan date first protects you from Hellfire are completely fabricated.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "SahihFinder Viral Hoax Archive",
+      "Standing Committee for Scholarly Research (Fatawa)"
+    ],
+    "sanadNote": "Zero basis in any classical Hadith collection; fabricated to drive chain-message sharing."
+  },
+  {
+    "id": "camel-tie-12",
+    "keywords": ["camel", "tie your camel", "trust in allah", "tawakkul"],
+    "claimTitle": "Tie your camel first, then trust in Allah",
+    "summary": "This narration is authentic (Hasan). When a man asked whether to leave his camel untied and trust in Allah, the Prophet ﷺ replied: 'Tie it and trust in Allah.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Jami' at-Tirmidhi — Hadith 2517",
+      "Sahih Ibn Hibban — Hadith 731"
+    ],
+    "sanadNote": "Graded Hasan by Al-Albani, narrated by Anas ibn Malik."
+  }
+]
