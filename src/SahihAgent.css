@@ -332,3 +332,262 @@ body.dark .sahih-input:focus,
   background-color: #0d1a15;
   border-color: var(--sf-gold-light);
 }
+
+.sahih-shell {
+  position: relative;
+}
+
+.sahih-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sahih-icon-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.45rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.sahih-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sahih-nav-pill {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sahih-nav-pill:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--sf-gold-light);
+}
+
+/* Slide-out Drawer matching SahihFinder Dark Green Sidebar */
+.sahih-drawer {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 250px;
+  height: 100vh;
+  background-color: var(--sf-forest-dark);
+  color: #ffffff;
+  z-index: 1000;
+  transition: left 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid var(--sf-gold-accent);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.sahih-drawer.open {
+  left: 0;
+}
+
+.sahih-drawer-header {
+  padding: 1.15rem 1.25rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sahih-drawer-nav {
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow-y: auto;
+}
+
+.drawer-section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--sf-gold-light);
+  padding: 0.65rem 0.75rem 0.25rem;
+  font-weight: 700;
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  color: #e2e8f0;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.drawer-link:hover,
+.drawer-link.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.sahih-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 999;
+}
+
+/* About & Sources Page Styles */
+.sahih-page-content {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background-color: var(--sf-bg-page);
+}
+
+.sahih-page-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.sahih-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--sf-card-bg);
+  color: var(--sf-text-dark);
+  border: 1px solid var(--sf-border);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sahih-tab-switcher {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.sahih-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--sf-border);
+  background: var(--sf-card-bg);
+  color: var(--sf-text-muted);
+  cursor: pointer;
+}
+
+.sahih-tab-btn.active {
+  background: var(--sf-forest-primary);
+  color: #ffffff;
+  border-color: var(--sf-forest-primary);
+}
+
+.sahih-info-card {
+  background: var(--sf-card-bg);
+  border: 1px solid var(--sf-border);
+  border-radius: 12px;
+  padding: 1.35rem;
+  line-height: 1.6;
+}
+
+.sahih-info-card h3 {
+  margin: 0 0 0.75rem 0;
+  color: var(--sf-gold-accent);
+  font-size: 1.2rem;
+}
+
+.sahih-feature-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--sf-surface-subtle);
+  border-radius: 8px;
+  border-left: 3px solid var(--sf-forest-primary);
+}
+
+.sahih-feature-box h4 {
+  margin: 0 0 0.4rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+}
+
+.sahih-feature-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sf-text-muted);
+}
+
+.sahih-sources-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sahih-sources-grid li {
+  padding: 0.85rem 1rem;
+  background: var(--sf-surface-subtle);
+  border: 1px solid var(--sf-border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sahih-sources-grid span {
+  font-size: 0.85rem;
+  color: var(--sf-text-muted);
+}
+
+.sahih-external-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.sahih-external-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--sf-gold-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.sahih-external-links a:hover {
+  text-decoration: underline;
+}
