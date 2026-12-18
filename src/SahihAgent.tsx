@@ -66,12 +66,7 @@ const SAMPLE_PROMPTS = [
 ];
 
 const NAV_ITEMS = [
-  { label: 'Searcher', icon: Search, href: '#searcher' },
-  { label: 'Checker', icon: CheckCircle2, href: '#checker', active: true },
-  { label: 'Tasbih Counter', icon: Compass, href: '#tasbih' },
-  { label: 'Hadith Jumper', icon: BookOpen, href: '#jumper' },
-  { label: 'Labs', icon: FlaskConical, href: '#labs' },
-  { label: 'Devs', icon: Terminal, href: '#devs' },
+  { label: 'Searcher', icon: Search, href: 'https://sahihfinder.com/searcher' },
 ];
 
 export const SahihAgent: React.FC = () => {
