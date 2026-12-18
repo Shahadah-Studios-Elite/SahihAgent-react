@@ -453,5 +453,71 @@
       "Sahih al-Jami' — Hadith 3913 (Graded Sahih)"
     ],
     "sanadNote": "Authenticated through multiple supporting chains (Shawahid) via Anas ibn Malik."
+  },
+    ,{
+    "id": "black-seed-cure-36",
+    "keywords": ["black seed", "habbah sawda", "nigella sativa", "cure for every disease"],
+    "claimTitle": "Black seed (Habbah Sawda) is a cure for every disease except death",
+    "summary": "This narration is completely authentic. The Prophet ﷺ said: 'In the black seed (Habbah Sawda) there is healing for every disease except death.' (Scholars note 'every disease' means every cold/treatable illness it is suited for, alongside proper medical care).",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 5688",
+      "Sahih Muslim — Hadith 2215"
+    ],
+    "sanadNote": "Agreed upon (Muttafaqun Alayh) via Abu Hurayrah."
+  },
+  {
+    "id": "zamzam-water-purpose-37",
+    "keywords": ["zamzam", "water of zamzam", "whatever it is drunk for"],
+    "claimTitle": "The water of Zamzam is for whatever purpose it is drunk for",
+    "summary": "This narration is authentic (Hasan/Sahih). The Prophet ﷺ said: 'The water of Zamzam is for whatever it is drunk for.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sunan Ibn Majah — Hadith 3062",
+      "Musnad Ahmad — Hadith 14849"
+    ],
+    "sanadNote": "Authenticated by Ibn al-Qayyim, Al-Mundhiri, and Al-Albani via Jabir ibn Abdullah."
+  },
+  {
+    "id": "dua-not-rejected-rain-38",
+    "keywords": ["dua during rain", "when it rains", "rain supplication"],
+    "claimTitle": "Du'a is answered when it rains",
+    "summary": "This narration is authentic (Hasan). The Prophet ﷺ said: 'Two supplications are not rejected: supplication at the time of the call to prayer (Adhan) and supplication under the rain.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Al-Hakim — Al-Mustadrak (Hadith 2534)",
+      "Sahih al-Jami' — Hadith 3078 (Graded Hasan)"
+    ],
+    "sanadNote": "Authenticated as Hasan by Al-Albani via Sahl ibn Sa'd."
+  },
+  {
+    "id": "salam-before-speech-39",
+    "keywords": ["salam before speaking", "greet before talking", "as-salamu alaykum first"],
+    "claimTitle": "Give Salam before speaking",
+    "summary": "The phrasing 'Salam comes before speech' (As-Salamu qabl al-Kalam) is graded weak (Da'if) as a direct quote of the Prophet ﷺ, though initiating conversations with Salam is firmly established in authentic Sunnah.",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "Jami' at-Tirmidhi — Hadith 2699 (Graded Da'if)",
+      "Sahih al-Bukhari — Hadith 6236 (Authentic: Spreading Salam is among the best acts in Islam)"
+    ],
+    "sanadNote": "The specific slogan 'Salam before speech' is weak, though the etiquette of greeting with Salam first is authentic Sunnah."
+  },
+  {
+    "id": "grave-squeezing-everyone-40",
+    "keywords": ["squeeze of the grave", "pressure of the grave", "qabr"],
+    "claimTitle": "The squeezing of the grave (Daghtat al-Qabr)",
+    "summary": "This narration is authentic. The Prophet ﷺ mentioned regarding Sa'd ibn Mu'adh (a noble Companion): 'Indeed, the grave has a squeeze; if anyone were to be saved from it, it would have been Sa'd ibn Mu'adh.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Musnad Ahmad — Hadith 24283",
+      "Sunan an-Nasa'i — Hadith 2055 (Graded Sahih)"
+    ],
+    "sanadNote": "Authenticated by Al-Albani and Shu'ayb al-Arna'ut via Aisha."
   }
+
 ]
