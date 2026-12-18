@@ -40,8 +40,8 @@ export const AboutSources: React.FC<AboutSourcesProps> = ({ view, onSwitchView }
         <div className="sahih-info-card">
           <h3>About SahihFinder & SahihAgent</h3>
           <p>
-            <strong>SahihFinder</strong> is a dedicated platform built by <strong>Jumper Labs Devs</strong> and{' '}
-            <strong>Shahadah Studios Elite</strong> to help Muslims verify Islamic quotes, narrations, and viral
+            <strong>SahihFinder</strong> is a dedicated platform built by <strong>Shahadah Studios Elite</strong>{' '}
+             to help Muslims verify Islamic quotes, narrations, and viral
             claims circulating online.
           </p>
 
