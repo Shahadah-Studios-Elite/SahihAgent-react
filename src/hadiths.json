@@ -1,6 +1,33 @@
 [
   {
-    "id": "intentions-1",
+    "id": "rijal-al-fajr-1",
+    "keywords": ["rijal al fajr", "rijalul fajr", "men of fajr", "men of the dawn", "fajr movement", "youth fajr"],
+    "claimTitle": "Rijal al-Fajr (Men of the Dawn) Movement & Fajr Virtues",
+    "summary": "'Rijal al-Fajr' is a grassroots youth initiative that began in Algeria to encourage young boys to attend Fajr prayer in congregation. While the phrase itself is a modern motivational title rather than a direct Hadith wording, praying Fajr in congregation is backed by major Sahih narrations. Scholars note that encouraging youth to pray is permissible as a contemporary means (Wasa'il), provided it avoids filming for clout (Riya') or treating the branding as a separate religious ritual.",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "Sahih Muslim — Hadith 657 (Whoever prays Fajr is under Allah's protection)",
+      "Sahih al-Bukhari — Hadith 555 (Angels of night and day witness Fajr)",
+      "SahihFinder Contemporary Movements & Bid'ah Analysis"
+    ],
+    "sanadNote": "The core act (praying Fajr in congregation) is established by Mutawatir Sunnah; the viral campaign name is modern."
+  },
+  {
+    "id": "fajr-sunnah-world-2",
+    "keywords": ["two rakahs before fajr", "better than the world", "sunnah of fajr", "dawn prayer"],
+    "claimTitle": "Two Rak'ahs before Fajr are better than the world",
+    "summary": "This narration is completely authentic. The Prophet ﷺ said: 'The two Rak'ahs before the dawn (Fajr) prayer are better than this world and all it contains.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih Muslim — Hadith 725",
+      "Riyad as-Salihin — Hadith 1102"
+    ],
+    "sanadNote": "Authentic (Sahih) chain narrated by Aisha (may Allah be pleased with her)."
+  },
+  {
+    "id": "intentions-3",
     "keywords": ["intentions", "deeds", "niyyah", "actions are judged"],
     "claimTitle": "Actions are judged by intentions",
     "summary": "This is one of the most foundational and authentic Hadiths in Islam. The Prophet ﷺ stated that actions are judged only by intentions, and every person will get what they intended.",
@@ -10,10 +37,10 @@
       "Sahih al-Bukhari — Hadith 1",
       "Sahih Muslim — Hadith 1907"
     ],
-    "sanadNote": "Authentic (Sahih) chain narrated by Umar ibn al-Khattab (may Allah be pleased with him)."
+    "sanadNote": "Authentic (Sahih) chain narrated by Umar ibn al-Khattab."
   },
   {
-    "id": "cleanliness-2",
+    "id": "cleanliness-4",
     "keywords": ["cleanliness", "purity", "half of faith", "tahur", "iman"],
     "claimTitle": "Cleanliness / Purity is half of faith",
     "summary": "This narration is authentic. In Sahih Muslim, the Prophet ﷺ stated: 'Purity (At-Tahur) is half of faith (Iman).'",
@@ -26,10 +53,10 @@
     "sanadNote": "Sahih chain narrated via Abu Malik al-Ash'ari."
   },
   {
-    "id": "china-3",
+    "id": "china-5",
     "keywords": ["china", "seek knowledge even unto china"],
     "claimTitle": "Seek knowledge even unto China",
-    "summary": "While seeking knowledge is strongly emphasized in authentic Islamic texts, this specific wording ('even unto China') is widely graded as weak (Da'if) or fabricated (Mawdu') by classical Hadith scholars.",
+    "summary": "While seeking knowledge is strongly emphasized in authentic Islamic texts, this specific wording ('even unto China') is graded as weak (Da'if) or fabricated (Mawdu') by classical Hadith scholars.",
     "status": "FABRICATED / UNVERIFIED",
     "badgeClass": "status-false",
     "sources": [
@@ -39,7 +66,7 @@
     "sanadNote": "Chain contains narrators deemed unreliable by Al-Bukhari and Ibn Hibban. Use Sahih Muslim 2699 for authentic virtues of seeking knowledge."
   },
   {
-    "id": "anger-4",
+    "id": "anger-6",
     "keywords": ["angry", "anger", "strong", "wrestler", "controls himself"],
     "claimTitle": "The strong person is one who controls anger",
     "summary": "This narration is authentic. The Prophet ﷺ explained that true strength is not in physical wrestling, but in controlling oneself during a fit of anger.",
@@ -52,7 +79,7 @@
     "sanadNote": "Agreed upon (Muttafaqun Alayh) via Abu Hurayrah."
   },
   {
-    "id": "paradise-mothers-5",
+    "id": "paradise-mothers-7",
     "keywords": ["paradise", "heaven", "mother", "feet", "mothers"],
     "claimTitle": "Paradise lies under the feet of mothers",
     "summary": "The famous wording 'Paradise lies under the feet of mothers' has a weak chain, though an authentic narration conveys the exact same meaning: 'Stay with her (your mother), for Paradise is at her feet.'",
@@ -62,10 +89,10 @@
       "Sunan an-Nasa'i — Hadith 3104 (Graded Hasan/Sahih)",
       "Sunan Ibn Majah — Hadith 2781"
     ],
-    "sanadNote": "The popular short phrasing is weak (Da'if), so cite the authentic narration from Jahimah in Sunan an-Nasa'i instead."
+    "sanadNote": "The popular short phrasing is weak (Da'if); cite the authentic narration from Jahimah in Sunan an-Nasa'i instead."
   },
   {
-    "id": "smile-charity-6",
+    "id": "smile-charity-8",
     "keywords": ["smile", "charity", "sadaqah", "brother"],
     "claimTitle": "Smiling at your brother is charity",
     "summary": "This narration is authentic. The Prophet ﷺ said: 'Your smiling in the face of your brother is charity (Sadaqah) for you.'",
@@ -78,7 +105,7 @@
     "sanadNote": "Graded Sahih by Al-Albani and Hasan Gharib by At-Tirmidhi, narrated by Abu Dharr."
   },
   {
-    "id": "rajab-fasting-7",
+    "id": "rajab-fasting-9",
     "keywords": ["rajab", "fasting in rajab", "month of rajab"],
     "claimTitle": "Specific rewards for fasting specific days in Rajab",
     "summary": "While Rajab is one of the four sacred months in Islam, classical scholars like Ibn Hajar al-Asqalani confirmed there are no authentic Hadiths specifying special rewards for fasting on particular days of Rajab.",
@@ -91,7 +118,7 @@
     "sanadNote": "Narrations promising specific palaces in Paradise for fasting certain days of Rajab are graded fabricated (Mawdu')."
   },
   {
-    "id": "difference-mercy-8",
+    "id": "difference-mercy-10",
     "keywords": ["difference of opinion", "ummah", "mercy", "disagreement"],
     "claimTitle": "Difference of opinion in my Ummah is a mercy",
     "summary": "This popular quote is widely attributed to the Prophet ﷺ, but Hadith scholars confirm it has no authentic chain of narration (Sanad) tracing back to him.",
@@ -104,7 +131,7 @@
     "sanadNote": "No Sanad exists for this wording; scholars note it may have originated from early jurists discussing legal flexibility."
   },
   {
-    "id": "speak-good-silent-9",
+    "id": "speak-good-silent-11",
     "keywords": ["speak good", "silent", "last day", "believes in allah"],
     "claimTitle": "Speak good or remain silent",
     "summary": "This narration is authentic. The Prophet ﷺ said: 'Whoever believes in Allah and the Last Day, let him speak good or remain silent.'",
@@ -117,7 +144,7 @@
     "sanadNote": "Agreed upon (Muttafaqun Alayh) via Abu Hurayrah."
   },
   {
-    "id": "love-brother-10",
+    "id": "love-brother-12",
     "keywords": ["love for his brother", "loves for himself", "true believer"],
     "claimTitle": "Love for your brother what you love for yourself",
     "summary": "This narration is authentic. The Prophet ﷺ said: 'None of you truly believes until he loves for his brother what he loves for himself.'",
@@ -130,7 +157,7 @@
     "sanadNote": "Agreed upon (Muttafaqun Alayh) via Anas ibn Malik."
   },
   {
-    "id": "ramadan-first-person-11",
+    "id": "ramadan-first-person-13",
     "keywords": ["first to inform", "ramadan", "hellfire", "haram"],
     "claimTitle": "Whoever is first to inform others of Ramadan, Hellfire is forbidden for them",
     "summary": "Viral WhatsApp and social media messages claiming that sharing the Ramadan date first protects you from Hellfire are completely fabricated.",
@@ -143,7 +170,7 @@
     "sanadNote": "Zero basis in any classical Hadith collection; fabricated to drive chain-message sharing."
   },
   {
-    "id": "camel-tie-12",
+    "id": "camel-tie-14",
     "keywords": ["camel", "tie your camel", "trust in allah", "tawakkul"],
     "claimTitle": "Tie your camel first, then trust in Allah",
     "summary": "This narration is authentic (Hasan). When a man asked whether to leave his camel untied and trust in Allah, the Prophet ﷺ replied: 'Tie it and trust in Allah.'",
@@ -154,5 +181,277 @@
       "Sahih Ibn Hibban — Hadith 731"
     ],
     "sanadNote": "Graded Hasan by Al-Albani, narrated by Anas ibn Malik."
+  },
+  {
+    "id": "fasting-health-15",
+    "keywords": ["fast and be healthy", "fasting makes you healthy", "sumu tasihhu"],
+    "claimTitle": "Fast and you will be healthy (Sumu Tasihhu)",
+    "summary": "While fasting has well-known benefits, Hadith scholars grade the specific narration 'Fast and you will be healthy' as weak (Da'if).",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "Al-Iraqi — Takhrij Ihya Ulum ad-Din (Graded Da'if)",
+      "Al-Albani — Da'if al-Jami' (Hadith 3504)"
+    ],
+    "sanadNote": "Narrated via Zuhayr ibn Muhammad with weak transmission links; rely on authentic Hadiths regarding the spiritual rewards of fasting."
+  },
+  {
+    "id": "best-of-you-quran-16",
+    "keywords": ["best of you", "learn the quran", "teach it", "quran"],
+    "claimTitle": "The best of you are those who learn the Quran and teach it",
+    "summary": "This narration is completely authentic. The Prophet ﷺ said: 'The best among you (Muslims) are those who learn the Qur'an and teach it.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 5027"
+    ],
+    "sanadNote": "Authentic (Sahih) chain narrated by Uthman ibn Affan."
+  },
+  {
+    "id": "shaaban-15-fasting-17",
+    "keywords": ["15th of shaban", "mid shaban", "shaban", "night of shaban"],
+    "claimTitle": "Singling out the 15th of Sha'ban for fasting and special prayers",
+    "summary": "While Allah's forgiveness on the middle night of Sha'ban is mentioned in Hasan narrations, Hadiths specifying a special 100-Rak'ah prayer or mandating fasting exclusively on the 15th of Sha'ban are graded weak or fabricated.",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "Sunan Ibn Majah — Hadith 1388 (Graded Da'if for specific daytime fast)",
+      "Ibn al-Jawzi — Al-Mawdu'at (Salat al-Alfiyyah graded fabricated)"
+    ],
+    "sanadNote": "Fasting the 13th, 14th, and 15th (Ayyam al-Beed) of every lunar month is established Sunnah, rather than singling out the 15th alone."
+  },
+  {
+    "id": "love-homeland-faith-18",
+    "keywords": ["love of homeland", "patriotism", "love of country", "watan"],
+    "claimTitle": "Love of one's homeland is part of faith",
+    "summary": "This famous proverb is often shared as a Hadith, but classical scholars like As-Sakhawi and Al-Albani confirmed it is fabricated as a prophetic statement.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "As-Sakhawi — Al-Maqasid al-Hasanah",
+      "Al-Albani — Silsilat al-Ahadith ad-Da'ifah (Hadith 36)"
+    ],
+    "sanadNote": "A wise Arabic saying, not the words of Prophet Muhammad ﷺ."
+  },
+  {
+    "id": "remove-harm-road-19",
+    "keywords": ["remove harm", "road", "branches of faith", "iman"],
+    "claimTitle": "Removing harmful things from the road is a branch of faith",
+    "summary": "This narration is authentic. The Prophet ﷺ explained that faith has over seventy branches, the highest being 'La ilaha illallah' and the lowest being removing something harmful from the path.",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 9",
+      "Sahih Muslim — Hadith 35"
+    ],
+    "sanadNote": "Agreed upon (Muttafaqun Alayh) via Abu Hurayrah."
+  },
+  {
+    "id": "sleep-after-asr-20",
+    "keywords": ["sleep after asr", "lose his mind", "sanity", "asr"],
+    "claimTitle": "Whoever sleeps after Asr and loses their mind has only themselves to blame",
+    "summary": "This warning against sleeping after Asr prayer is graded weak/fabricated as a Hadith of the Prophet ﷺ, though some early scholars disliked excessive daytime sleeping out of personal habit.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "Ibn al-Jawzi — Al-Mawdu'at",
+      "Al-Albani — Silsilat al-Ahadith ad-Da'ifah (Hadith 39)"
+    ],
+    "sanadNote": "No authentic chain traces this medical/mental warning back to the Prophet ﷺ."
+  },
+  {
+    "id": "dua-weapon-believer-21",
+    "keywords": ["dua is the weapon", "weapon of the believer", "supplication weapon"],
+    "claimTitle": "Du'a is the weapon of the believer",
+    "summary": "While Du'a is authentically described as the essence of worship (Tirmidhi 3371), the exact wording 'Du'a is the weapon of the believer' is graded weak (Da'if) by Hadith critics.",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "Al-Hakim — Al-Mustadrak (Graded Da'if by Adh-Dhahabi)",
+      "Jami' at-Tirmidhi — Hadith 3371 (Authentic: 'Du'a is worship')"
+    ],
+    "sanadNote": "Use 'Du'a is worship' (Sahih) rather than 'weapon of the believer' when attributing exact words to the Prophet ﷺ."
+  },
+  {
+    "id": "work-for-dunya-forever-22",
+    "keywords": ["work for this world", "live forever", "die tomorrow"],
+    "claimTitle": "Work for your worldly life as if you will live forever, and for your Hereafter as if you will die tomorrow",
+    "summary": "This widely circulated quote is a wise proverb attributed to early companions/scholars (such as Abdullah ibn Amr), not an authentic Hadith of Prophet Muhammad ﷺ.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "Al-Albani — Silsilat al-Ahadith ad-Da'ifah (Hadith 8)",
+      "Ibn Qutaybah — Gharib al-Hadith (attributed to Abdullah ibn Amr)"
+    ],
+    "sanadNote": "No valid chain connects this phrasing to the Prophet ﷺ."
+  },
+  {
+    "id": "ink-of-scholar-23",
+    "keywords": ["ink of the scholar", "blood of the martyr", "ink of scholars"],
+    "claimTitle": "The ink of the scholar is more sacred than the blood of the martyr",
+    "summary": "Although Islam places immense value on sacred knowledge, this exact comparison ('ink of the scholar vs. blood of the martyr') is graded fabricated (Mawdu') or severely weak.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "Ibn al-Jawzi — Al-Mawdu'at",
+      "As-Sakhawi — Al-Maqasid al-Hasanah"
+    ],
+    "sanadNote": "Often quoted in articles and speeches, but lacks any reliable Sanad."
+  },
+  {
+    "id": "jummah-mubarak-innovation-24",
+    "keywords": ["jummah mubarak", "friday greeting", "blessed friday", "bidah jummah"],
+    "claimTitle": "Saying 'Jummah Mubarak' every Friday",
+    "summary": "Greeting fellow Muslims with 'Jummah Mubarak' as a friendly cultural habit is permissible according to many contemporary scholars, provided one does not believe it is a mandatory Sunnah act or share fabricated Hadiths claiming special rewards for texting it.",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "SahihFinder Fiqh & Cultural Habits Reference",
+      "Al-Munajjid — IslamQA Fatwa on Friday Greetings"
+    ],
+    "sanadNote": "Not a prescribed Sunnah greeting like Eid greetings, but permissible as customary good wishes ('Adah) without religious obligation."
+  },
+  {
+    "id": "ayatul-kursi-after-prayer-25",
+    "keywords": ["ayatul kursi", "after every prayer", "nothing prevents him from paradise"],
+    "claimTitle": "Reciting Ayatul Kursi after every obligatory prayer",
+    "summary": "This narration is authentic. The Prophet ﷺ said: 'Whoever recites Ayatul Kursi immediately after each prescribed prayer, there will be nothing standing between him and his entering Paradise except death.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sunan an-Nasa'i al-Kubra — Hadith 9928",
+      "Sahih al-Jami' — Hadith 6464 (Graded Sahih)"
+    ],
+    "sanadNote": "Authenticated by Ibn Hibban, Al-Mundhiri, and Al-Albani via Abu Umamah."
+  },
+  {
+    "id": "modesty-faith-26",
+    "keywords": ["modesty", "haya", "shyness", "part of faith"],
+    "claimTitle": "Modesty (Haya) is part of faith",
+    "summary": "This narration is completely authentic. The Prophet ﷺ passed by a man admonishing his brother about shyness/modesty and said: 'Leave him, for indeed modesty (Haya) is part of faith.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 24",
+      "Sahih Muslim — Hadith 36"
+    ],
+    "sanadNote": "Agreed upon (Muttafaqun Alayh) via Abdullah ibn Umar."
+  },
+  {
+    "id": "best-people-beneficial-27",
+    "keywords": ["best of people", "most beneficial to people", "khayrun nas"],
+    "claimTitle": "The best of people are those most beneficial to people",
+    "summary": "This narration is authentic (Hasan). The Prophet ﷺ said: 'The most beloved people to Allah are those who are most beneficial to people.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Al-Mu'jam al-Awsat by At-Tabarani — Hadith 6026",
+      "Sahih al-Jami' — Hadith 3289 (Graded Hasan)"
+    ],
+    "sanadNote": "Authenticated as Hasan by Al-Albani via Abdullah ibn Umar."
+  },
+  {
+    "id": "heaviest-on-scale-character-28",
+    "keywords": ["heaviest on the scale", "good character", "akhlaq", "good manners"],
+    "claimTitle": "Nothing is heavier on the Scale than good character",
+    "summary": "This narration is authentic. The Prophet ﷺ said: 'Nothing will be heavier on the Day of Resurrection in the Scale of the believer than good character.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Jami' at-Tirmidhi — Hadith 2002",
+      "Sunan Abi Dawud — Hadith 4799"
+    ],
+    "sanadNote": "Graded Sahih by At-Tirmidhi and Al-Albani via Abu ad-Darda."
+  },
+  {
+    "id": "merciful-shown-mercy-29",
+    "keywords": ["merciful", "shown mercy", "mercy to those on earth"],
+    "claimTitle": "Show mercy to those on earth, and the One above the heavens will show mercy to you",
+    "summary": "This narration is authentic. Known as 'Hadith al-Musalsal bil-Awwaliyyah', the Prophet ﷺ said: 'The merciful are shown mercy by the Most Merciful. Be merciful to those on the earth and the One above the heavens will have mercy upon you.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Jami' at-Tirmidhi — Hadith 1924",
+      "Sunan Abi Dawud — Hadith 4941"
+    ],
+    "sanadNote": "Graded Sahih by At-Tirmidhi and Al-Albani via Abdullah ibn Amr."
+  },
+  {
+    "id": "hellfire-thousand-years-black-30",
+    "keywords": ["hellfire heated", "thousand years", "red", "white", "black"],
+    "claimTitle": "Hellfire was heated for 1,000 years until red, 1,000 until white, 1,000 until black",
+    "summary": "While the extreme blackness and intensity of Hellfire are proven in authentic texts, the specific narration describing '1,000 years red, 1,000 years white, 1,000 years black' has a weak chain (Da'if) when attributed directly to the Prophet ﷺ (Marfu').",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "Jami' at-Tirmidhi — Hadith 2591 (Graded Da'if as Marfu')",
+      "Al-Albani — Da'if at-Tirmidhi"
+    ],
+    "sanadNote": "More reliably preserved as a statement of Abu Hurayrah (Mawquf) rather than direct prophetic speech."
+  },
+  {
+    "id": "subhanallahi-wa-bihamdihi-100-31",
+    "keywords": ["subhanallahi wa bihamdihi", "hundred times", "sins forgiven", "foam of the sea"],
+    "claimTitle": "Saying 'SubhanAllahi wa bihamdihi' 100 times a day forgives sins like the foam of the sea",
+    "summary": "This narration is completely authentic. The Prophet ﷺ said: 'Whoever says SubhanAllahi wa bihamdihi one hundred times a day, will be forgiven all his sins even if they were as much as the foam of the sea.'",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 6405",
+      "Sahih Muslim — Hadith 2691"
+    ],
+    "sanadNote": "Agreed upon (Muttafaqun Alayh) via Abu Hurayrah."
+  },
+  {
+    "id": "whisper-in-ear-newborn-iqamah-32",
+    "keywords": ["adhan in newborn", "iqamah in left ear", "newborn baby ear"],
+    "claimTitle": "Giving Adhan in the right ear and Iqamah in the left ear of a newborn",
+    "summary": "Giving the Adhan in a newborn's right ear is reported in Sunan Abi Dawud (graded Hasan by some, Da'if by others), while giving the Iqamah in the left ear is graded extremely weak or fabricated (Mawdu').",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "Sunan Abi Dawud — Hadith 5105 (Adhan in right ear)",
+      "Al-Albani — Silsilat al-Ahadith ad-Da'ifah (Hadith 321 — Iqamah in left ear is Mawdu')"
+    ],
+    "sanadNote": "Scholars differ on the right-ear Adhan, but agree the left-ear Iqamah narration is unreliable."
+  },
+  {
+    "id": "two-days-equal-loser-33",
+    "keywords": ["two days are equal", "loser", "better than yesterday"],
+    "claimTitle": "Whoever's two days are equal is a loser",
+    "summary": "This popular motivational quote is often shared as a Hadith, but it is actually a wise statement from early Muslim scholars (attributed to Abdul-Aziz ibn Abi Rawwad), not a prophetic Hadith.",
+    "status": "FABRICATED / UNVERIFIED",
+    "badgeClass": "status-false",
+    "sources": [
+      "As-Sakhawi — Al-Maqasid al-Hasanah",
+      "Al-Albani — Silsilat al-Ahadith ad-Da'ifah (Hadith 1277)"
+    ],
+    "sanadNote": "Valid wisdom for self-improvement, but should not be attributed to Prophet Muhammad ﷺ."
+  },
+  {
+    "id": "envy-eats-good-deeds-34",
+    "keywords": ["envy", "hasad", "eats good deeds", "fire burns wood"],
+    "claimTitle": "Beware of envy, for envy consumes good deeds just as fire consumes wood",
+    "summary": "While envy (Hasad) is strictly forbidden in Islam, the specific narration comparing envy consuming good deeds to fire burning wood is graded weak (Da'if) by Hadith scholars.",
+    "status": "NEEDS CONTEXT",
+    "badgeClass": "status-caution",
+    "sources": [
+      "Sunan Abi Dawud — Hadith 4903 (Graded Da'if)",
+      "Sahih al-Bukhari — Hadith 6065 (Authentic prohibition of envy)"
+    ],
+    "sanadNote": "The chain contains an unknown narrator; rely on Sahih al-Bukhari 6065 for authentic warnings against Hasad."
+  },
+  {
+    "id": "seeking-knowledge-obligatory-35",
+    "keywords": ["seeking knowledge is obligatory", "every muslim", "talab al ilm"],
+    "claimTitle": "Seeking knowledge is an obligation upon every Muslim",
+    "summary": "This narration is authentic (Sahih/Hasan). The Prophet ﷺ said: 'Seeking knowledge is a duty upon every Muslim.' (Note: the extra phrase 'and Muslimah' at the end is a later addition, though 'Muslim' encompasses both men and women).",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sunan Ibn Majah — Hadith 224",
+      "Sahih al-Jami' — Hadith 3913 (Graded Sahih)"
+    ],
+    "sanadNote": "Authenticated through multiple supporting chains (Shawahid) via Anas ibn Malik."
   }
 ]
