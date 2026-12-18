@@ -208,24 +208,21 @@ export const SahihAgent: React.FC = () => {
 
         <nav className="sahih-drawer-nav">
           <div className="drawer-section-label">Tools</div>
-          {NAV_ITEMS.map((item) => {
+                {NAV_ITEMS.map((item) => {
             const IconComponent = item.icon;
             return (
               <a
                 key={item.label}
                 href={item.href}
                 className={`drawer-link ${item.active && activeView === 'chat' ? 'active' : ''}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setActiveView('chat');
-                  setIsDrawerOpen(false);
-                }}
+                onClick={() => setIsDrawerOpen(false)}
               >
                 <IconComponent size={16} />
                 <span>{item.label}</span>
               </a>
             );
           })}
+
 
           <div className="drawer-section-label">Information</div>
           <button
