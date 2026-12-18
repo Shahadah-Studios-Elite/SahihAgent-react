@@ -1,8 +1,20 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ShieldCheck, AlertTriangle, XCircle, Send, RotateCcw, BookOpen } from 'lucide-react';
+import { ShieldCheck, AlertTriangle, XCircle, Send, RotateCcw, BookOpen, Database } from 'lucide-react';
+import hadithDatabase from './hadiths.json';
 import './SahihAgent.css';
 
 type VerificationStatus = 'SAHIH / VERIFIED' | 'NEEDS CONTEXT' | 'FABRICATED / UNVERIFIED';
+
+interface HadithEntry {
+  id: string;
+  keywords: string[];
+  claimTitle: string;
+  summary: string;
+  status: VerificationStatus;
+  badgeClass: 'status-sahih' | 'status-caution' | 'status-false';
+  sources: string[];
+  sanadNote: string;
+}
 
 interface VerificationResult {
   status: VerificationStatus;
@@ -22,14 +34,15 @@ interface Message {
 const INITIAL_MESSAGE: Message = {
   id: 'welcome-1',
   sender: 'agent',
-  text: 'As-salamu alaykum! I am SahihAgent. Paste a quote, Hadith, or viral Islamic claim below, and I will cross-reference its authenticity and Sanad (chain of narration).',
+  text: `As-salamu alaykum! I am SahihAgent. Paste a quote, Hadith, or viral Islamic claim below, and I will cross-reference its authenticity against our ${hadithDatabase.length}-entry local Sanad database.`,
   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
 };
 
 const SAMPLE_PROMPTS = [
   'Verify: "Seek knowledge even unto China"',
-  'Verify: "Cleanliness is half of faith"',
-  'Check viral post about Rajab fasting',
+  'Verify: "Paradise lies under the feet of mothers"',
+  'Verify: "Smiling at your brother is charity"',
+  'Check viral Ramadan date message',
 ];
 
 export const SahihAgent: React.FC = () => {
@@ -46,53 +59,61 @@ export const SahihAgent: React.FC = () => {
     scrollToBottom();
   }, [messages, isAnalyzing]);
 
-  const analyzeClaim = async (query: string): Promise<Omit<Message, 'id' | 'timestamp'>> => {
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    const lower = query.toLowerCase();
+  const findBestMatch = (query: string): HadithEntry | null => {
+    const cleanQuery = query.toLowerCase().replace(/[^\w\s]/g, '');
+    const entries = hadithDatabase as HadithEntry[];
 
-    if (lower.includes('china')) {
-      return {
-        sender: 'agent',
-        text: 'While seeking knowledge is strongly emphasized in authentic Islamic texts, this specific wording ("even unto China") is widely graded as weak (Da’if) or fabricated (Mawdu’) by classical Hadith scholars.',
-        verification: {
-          status: 'FABRICATED / UNVERIFIED',
-          badgeClass: 'status-false',
-          sources: [
-            'Ibn al-Jawzi — Al-Mawdu’at (The Fabricated Hadiths)',
-            'Al-Albani — Da’if al-Jami’ (Graded Da’if / Mawdu’)',
-          ],
-          sanadNote: 'Chain contains narrators deemed unreliable by Al-Bukhari and Ibn Hibban. Use Sahih Muslim 2699 for authentic virtues of seeking knowledge.',
-        },
-      };
+    let bestEntry: HadithEntry | null = null;
+    let highestScore = 0;
+
+    for (const entry of entries) {
+      let score = 0;
+
+      for (const keyword of entry.keywords) {
+        const cleanKeyword = keyword.toLowerCase();
+        if (cleanQuery.includes(cleanKeyword)) {
+          score += cleanKeyword.split(' ').length * 2;
+        }
+      }
+
+      if (score > highestScore) {
+        highestScore = score;
+        bestEntry = entry;
+      }
     }
 
-    if (lower.includes('cleanliness') || lower.includes('faith')) {
+    return highestScore > 0 ? bestEntry : null;
+  };
+
+  const analyzeClaim = async (query: string): Promise<Omit<Message, 'id' | 'timestamp'>> => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    const match = findBestMatch(query);
+
+    if (match) {
       return {
         sender: 'agent',
-        text: 'This narration is authentic. In Sahih Muslim, the Prophet ﷺ stated: "Purity (At-Tahur) is half of faith (Iman)."',
+        text: match.summary,
         verification: {
-          status: 'SAHIH / VERIFIED',
-          badgeClass: 'status-sahih',
-          sources: [
-            'Sahih Muslim — Book 2, Hadith 432 (Hadith 223)',
-            'SahihFinder WIKI — Purification & Iman Index',
-          ],
-          sanadNote: 'Mutawatir / Sahih chain narrated via Abu Malik al-Ash’ari.',
+          status: match.status,
+          badgeClass: match.badgeClass,
+          sources: match.sources,
+          sanadNote: match.sanadNote,
         },
       };
     }
 
     return {
       sender: 'agent',
-      text: 'I have cross-referenced this statement against primary classical collections. Always verify viral social media graphics against primary books before sharing.',
+      text: 'This exact narration is not yet indexed in our offline database. Always cross-check unknown quotes against primary collections like Sahih al-Bukhari, Sahih Muslim, or trusted scholarly verification portals before sharing.',
       verification: {
         status: 'NEEDS CONTEXT',
         badgeClass: 'status-caution',
         sources: [
-          'SahihFinder Cross-Reference Table',
-          'SanadGraph Preliminary Check',
+          'SahihFinder Offline Index (No Direct Match)',
+          'Recommended: Check SanadGraph & Primary Collections',
         ],
-        sanadNote: 'Exact wording not found in Sahih al-Bukhari or Sahih Muslim. Check specific narrator chains in SanadGraph.',
+        sanadNote: 'Try searching with key words from the narration (e.g., "intentions", "anger", "rajab", "camel", "smile").',
       },
     };
   };
@@ -144,7 +165,9 @@ export const SahihAgent: React.FC = () => {
           </div>
           <div>
             <h2>SahihAgent</h2>
-            <p>SahihFinder.com • Sanad & Source Verification</p>
+            <p style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <Database size={12} /> {hadithDatabase.length} Indexed Narrations • Offline Engine
+            </p>
           </div>
         </div>
         <button
@@ -185,7 +208,7 @@ export const SahihAgent: React.FC = () => {
 
         {isAnalyzing && (
           <div className="message-wrapper agent">
-            <div className="message-bubble">Checking SanadGraph & primary collections...</div>
+            <div className="message-bubble">Searching local Sanad database...</div>
           </div>
         )}
         <div ref={messagesEndRef} />
