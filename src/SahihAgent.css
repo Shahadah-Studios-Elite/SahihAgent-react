@@ -1,0 +1,250 @@
+:root {
+  --sf-bg-dark: #0b1315;
+  --sf-surface: #131f22;
+  --sf-surface-hover: #1a2a2e;
+  --sf-emerald: #10b981;
+  --sf-emerald-glow: rgba(16, 185, 129, 0.2);
+  --sf-gold: #f59e0b;
+  --sf-red: #ef4444;
+  --sf-text-main: #f3f4f6;
+  --sf-text-muted: #9ca3af;
+  --sf-border: #243539;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.sahih-agent-container {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--sf-bg-dark);
+  color: var(--sf-text-main);
+  max-width: 760px;
+  margin: 2rem auto;
+  border-radius: 16px;
+  border: 1px solid var(--sf-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  height: 620px;
+  overflow: hidden;
+}
+
+/* Header */
+.sahih-header {
+  background-color: var(--sf-surface);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--sf-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sahih-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sahih-avatar {
+  background: var(--sf-emerald-glow);
+  color: var(--sf-emerald);
+  border: 1px solid var(--sf-emerald);
+  padding: 0.5rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sahih-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.sahih-header p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--sf-text-muted);
+}
+
+.sahih-reset-btn {
+  background: transparent;
+  color: var(--sf-text-muted);
+  border: 1px solid var(--sf-border);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+}
+
+.sahih-reset-btn:hover {
+  background: var(--sf-surface-hover);
+  color: var(--sf-text-main);
+}
+
+/* Chat Window */
+.sahih-messages {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.message-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+}
+
+.message-wrapper.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.message-wrapper.agent {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.message-bubble {
+  padding: 0.9rem 1.15rem;
+  border-radius: 14px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.message-wrapper.user .message-bubble {
+  background-color: var(--sf-emerald);
+  color: #042f2e;
+  font-weight: 500;
+  border-bottom-right-radius: 4px;
+}
+
+.message-wrapper.agent .message-bubble {
+  background-color: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-bottom-left-radius: 4px;
+}
+
+/* Verification Metadata Card */
+.verification-card {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--sf-border);
+  font-size: 0.85rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.status-sahih {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-caution {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.status-false {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.source-list {
+  margin: 0.4rem 0 0 0;
+  padding-left: 1.1rem;
+  color: var(--sf-text-muted);
+}
+
+/* Quick Prompts */
+.quick-prompts {
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--sf-border);
+  background: rgba(19, 31, 34, 0.5);
+}
+
+.prompt-chip {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  color: var(--sf-text-muted);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.prompt-chip:hover {
+  border-color: var(--sf-emerald);
+  color: var(--sf-text-main);
+}
+
+/* Input Area */
+.sahih-input-area {
+  padding: 1rem 1.5rem;
+  background-color: var(--sf-surface);
+  border-top: 1px solid var(--sf-border);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.sahih-input {
+  flex: 1;
+  background: var(--sf-bg-dark);
+  border: 1px solid var(--sf-border);
+  color: var(--sf-text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.sahih-input:focus {
+  border-color: var(--sf-emerald);
+}
+
+.sahih-send-btn {
+  background: var(--sf-emerald);
+  color: #042f2e;
+  border: none;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: opacity 0.2s;
+}
+
+.sahih-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
