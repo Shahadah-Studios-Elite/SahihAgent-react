@@ -817,3 +817,40 @@ body.dark .sahih-input:focus,
 .clerk-signin-btn:hover {
   opacity: 0.9;
 }
+.sahih-agent-container {
+  height: min(640px, 88vh);
+  margin: 1.25rem auto;
+}
+
+.sahih-reset-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sahih-header-actions {
+  flex-wrap: nowrap;
+}
+
+.clerk-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 0.85rem;
+}
+
+.cl-userButtonBox {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 780px) {
+  .sahih-agent-container {
+    margin: 0;
+    height: 100dvh;
+  }
+
+  .sahih-header-actions {
+    overflow-x: auto;
+  }
+}
