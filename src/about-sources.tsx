@@ -143,7 +143,7 @@ export const AboutSources: React.FC<AboutSourcesProps> = ({ view, onSwitchView }
           <div className="sahih-contact-box">
             <div className="sahih-contact-email">
               <Mail size={20} />
-              <a href="mailto:contact@https://sahihfinder.com">
+              <a href="mailto:contact@sahihfinder.com">
                 contact@sahihfinder.com
               </a>
             </div>
