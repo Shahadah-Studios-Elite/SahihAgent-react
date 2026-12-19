@@ -414,15 +414,13 @@ export const SahihAgent: React.FC = () => {
             >
               Contact
             </button>
-            <SignedOut>
+                       {!user ? (
               <SignInButton mode="modal">
                 <button type="button" className="clerk-signin-btn">
                   Sign In
                 </button>
               </SignInButton>
-            </SignedOut>
-
-            <SignedIn>
+            ) : (
               <UserButton
                 appearance={{
                   elements: {
@@ -434,7 +432,8 @@ export const SahihAgent: React.FC = () => {
                   },
                 }}
               />
-            </SignedIn>
+            )}
+
 
             <button
               type="button"
