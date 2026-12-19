@@ -25,6 +25,7 @@ import {
 import hadithDatabase from './hadiths.json';
 import AboutSources, { PageView } from './about-sources';
 import './SahihAgent.css';
+import Markdown from 'react-markdown';
 
 type VerificationStatus = 'SAHIH / VERIFIED' | 'NEEDS CONTEXT' | 'FABRICATED / UNVERIFIED';
 
@@ -455,7 +456,10 @@ export const SahihAgent: React.FC = () => {
               {messages.map((msg) => (
                 <div key={msg.id} className={`message-wrapper ${msg.sender}`}>
                   <div className="message-bubble">
-                    <div>{msg.text}</div>
+                    <div className="sahih-markdown">
+  <Markdown>{msg.text}</Markdown>
+</div>
+
 
                     {msg.verification && (
                       <div className="verification-card">
