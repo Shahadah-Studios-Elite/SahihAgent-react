@@ -26,7 +26,7 @@ import hadithDatabase from './hadiths.json';
 import AboutSources, { PageView } from './about-sources';
 import './SahihAgent.css';
 import Markdown from 'react-markdown';
-import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/clerk-react';
+import { SignInButton, UserButton, useUser } from '@clerk/clerk-react';
 
 type VerificationStatus = 'SAHIH / VERIFIED' | 'NEEDS CONTEXT' | 'FABRICATED / UNVERIFIED';
 
@@ -111,6 +111,7 @@ const decodeMessagesFromUrl = (encoded: string): Message[] => {
   }
 };
 export const SahihAgent: React.FC = () => {
+    const { isLoaded, isSignedIn } = useUser();
   const getInitialUrlState = () => {
     const params = new URLSearchParams(window.location.search);
     const threadParam = parseInt(params.get('thread') || '1', 10);
@@ -414,15 +415,17 @@ export const SahihAgent: React.FC = () => {
             >
               Contact
             </button>
-            <SignedOut>
+                       {!isLoaded ? (
+              <span className="clerk-signin-btn" style={{ opacity: 0.7 }}>
+                ...
+              </span>
+            ) : !isSignedIn ? (
               <SignInButton mode="modal">
                 <button type="button" className="clerk-signin-btn">
                   Sign In
                 </button>
               </SignInButton>
-            </SignedOut>
-
-            <SignedIn>
+            ) : (
               <UserButton
                 appearance={{
                   elements: {
@@ -434,7 +437,8 @@ export const SahihAgent: React.FC = () => {
                   },
                 }}
               />
-            </SignedIn>
+            )}
+
 
             <button
               type="button"
