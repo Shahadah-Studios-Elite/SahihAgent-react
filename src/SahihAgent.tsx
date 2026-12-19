@@ -121,6 +121,33 @@ export const SahihAgent: React.FC = () => {
 
   const analyzeClaim = async (query: string): Promise<Omit<Message, 'id' | 'timestamp'>> => {
     await new Promise((resolve) => setTimeout(resolve, 450));
+    // Check if user is asking about a website or URL
+    const urlPattern = /(https?:\/\/[^\s]+|[a-zA-Z0-9-]+\.(com|org|net|io|edu|gov|info|co))/i;
+    const isSiteQuery =
+      urlPattern.test(query) ||
+      (query.toLowerCase().includes('verified') &&
+        (query.toLowerCase().includes('site') || query.toLowerCase().includes('website')));
+
+    if (isSiteQuery) {
+      const detectedMatch = query.match(urlPattern);
+      const targetSite = detectedMatch ? detectedMatch[0] : 'that website';
+
+      return {
+        sender: 'agent',
+        text: `SahihAgent does not issue blanket approvals for external websites. Before trusting content from ${targetSite}, verify its individual quotes and citations directly against primary classical collections.`,
+        verification: {
+          status: 'NEEDS CONTEXT',
+          badgeClass: 'status-caution',
+          sources: [
+            'Step 1: Check if quotes list exact book & Hadith numbers (e.g., Sahih al-Bukhari 1)',
+            'Step 2: Cross-reference the exact wording on Sunnah.com or Dorar.net',
+            'Step 3: Check the site’s "About" page to see which scholars review their material',
+          ],
+          sanadNote:
+            'Always verify the content itself rather than relying solely on a domain name or social media branding.',
+        },
+      };
+    }
 
     const match = findBestMatch(query);
 
