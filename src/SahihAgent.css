@@ -893,3 +893,40 @@ body.dark .sahih-input:focus,
     background: rgba(229, 169, 60, 0.3);
   }
 }
+.verification-footer {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--sf-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.copy-result-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--sf-card-bg);
+  color: var(--sf-forest-primary);
+  border: 1px solid var(--sf-border);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copy-result-btn:hover {
+  background: var(--sf-forest-primary);
+  color: #ffffff;
+  border-color: var(--sf-forest-primary);
+}
+
+[data-theme="dark"] .copy-result-btn {
+  color: var(--sf-gold-light);
+}
+
+[data-theme="dark"] .copy-result-btn:hover {
+  background: var(--sf-forest-primary);
+  color: #ffffff;
+}
