@@ -508,7 +508,7 @@ export const SahihAgent: React.FC = () => {
               <input
                 type="text"
                 className="sahih-input"
-                placeholder="Paste a Hadith, quote, or website to verify..."
+                placeholder="Ask SahihAgent..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
               />
