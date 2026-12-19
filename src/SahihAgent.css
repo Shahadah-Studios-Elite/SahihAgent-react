@@ -754,3 +754,50 @@ body.dark .sahih-input:focus,
     padding: 1rem 0.85rem;
   }
 }
+.sahih-markdown p {
+  margin: 0 0 0.55rem 0;
+}
+
+.sahih-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.sahih-markdown strong {
+  font-weight: 700;
+  color: var(--sf-forest-primary);
+}
+
+[data-theme="dark"] .sahih-markdown strong {
+  color: var(--sf-gold-light);
+}
+
+.message-wrapper.user .sahih-markdown strong {
+  color: #ffffff;
+}
+
+.sahih-markdown ul,
+.sahih-markdown ol {
+  margin: 0.4rem 0 0.55rem 0;
+  padding-left: 1.25rem;
+}
+
+[dir="rtl"] .sahih-markdown ul,
+[dir="rtl"] .sahih-markdown ol {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+
+.sahih-markdown li {
+  margin-bottom: 0.25rem;
+}
+
+.sahih-markdown code {
+  background: rgba(0, 0, 0, 0.08);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+[data-theme="dark"] .sahih-markdown code {
+  background: rgba(255, 255, 255, 0.12);
+}
