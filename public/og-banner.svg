@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#176141" />
+      <stop offset="100%" stop-color="#0d3b27" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e5a93c" />
+      <stop offset="100%" stop-color="#c98a14" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="28" y="28" width="1144" height="574" rx="24" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.7" />
+  <!-- Badge Icon -->
+  <rect x="100" y="215" width="160" height="160" rx="32" fill="#0b2e1f" stroke="url(#gold)" stroke-width="5" />
+  <path d="M145 298 L170 323 L218 268" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Text -->
+  <text x="300" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" fill="#ffffff">SahihFinder</text>
+  <text x="300" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="600" fill="#e5a93c">SahihAgent • Verify the Truth Online</text>
+  <text x="300" y="405" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#cbd5e1">Scholar-Curated Hadith &amp; Sanad Verification • Shahadah Studios Elite</text>
+</svg>
