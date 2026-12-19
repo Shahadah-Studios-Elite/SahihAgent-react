@@ -155,7 +155,8 @@ const restoreThreadFromUrl = (raw: string): Message[] => {
 
 export const SahihAgent: React.FC = () => {
   const { user } = useUser();
-  const { openSignIn } = useClerk();
+    const { openSignIn, redirectToSignIn } = useClerk();
+
 
   const getInitialUrlState = () => {
     const params = new URLSearchParams(window.location.search);
@@ -456,15 +457,22 @@ export const SahihAgent: React.FC = () => {
           </div>
 
           <div className="sahih-header-actions">
-                          {!user ? (
+                                    {!user ? (
               <button
                 type="button"
                 className="clerk-signin-btn"
-                onClick={() => openSignIn()}
+                onClick={() => {
+                  try {
+                    openSignIn();
+                  } catch {
+                    redirectToSignIn();
+                  }
+                }}
               >
                 Sign In
               </button>
             ) : (
+
               <UserButton
                 appearance={{
                   elements: {
