@@ -4,7 +4,6 @@ import {
   AlertTriangle,
   XCircle,
   Send,
-  RotateCcw,
   BookOpen,
   Database,
   Sun,
@@ -18,13 +17,16 @@ import {
   Terminal,
   Info,
   Library,
+  Mail,
+  Share2,
+  Check,
+  PlusSquare,
 } from 'lucide-react';
 import hadithDatabase from './hadiths.json';
-import AboutSources from './about-sources';
+import AboutSources, { PageView } from './about-sources';
 import './SahihAgent.css';
 
 type VerificationStatus = 'SAHIH / VERIFIED' | 'NEEDS CONTEXT' | 'FABRICATED / UNVERIFIED';
-type ActiveView = 'chat' | 'about' | 'sources';
 
 interface HadithEntry {
   id: string;
@@ -66,22 +68,79 @@ const SAMPLE_PROMPTS = [
 ];
 
 const NAV_ITEMS = [
-  { label: 'Searcher', icon: Search, href: 'https://www.sahihfinder.com/searcher' },
-  { label: 'Checker', icon: CheckCircle2, href: 'https://www.sahihfinder.com/checker', active: true },
-  { label: 'Tasbih Counter', icon: Compass, href: 'https://www.sahihfinder.com/tasbih' },
-  { label: 'Hadith Jumper', icon: BookOpen, href: 'https://www.sahihfinder.com/jumper' },
-  { label: 'Labs', icon: FlaskConical, href: 'https://labs.sahihfinder.com' },
-  { label: 'Devs', icon: Terminal, href: 'https://www.sahihfinder.com/developers' },
+  { label: 'Searcher', icon: Search, href: 'https://sahihfinder.com' },
+  { label: 'Checker', icon: CheckCircle2, href: 'https://sahihfinder.com', active: true },
+  { label: 'Tasbih Counter', icon: Compass, href: 'https://sahihfinder.com' },
+  { label: 'Hadith Jumper', icon: BookOpen, href: 'https://sahihfinder.com' },
+  { label: 'Labs', icon: FlaskConical, href: 'https://sahihfinder.com' },
+  { label: 'Devs', icon: Terminal, href: 'https://sahihfinder.com' },
 ];
 
+const encodeMessagesToUrl = (msgs: Message[]): string => {
+  try {
+    const compact = msgs
+      .filter((m) => m.id !== 'welcome-1')
+      .map((m) => ({
+        s: m.sender === 'user' ? 'u' : 'a',
+        t: m.text,
+        v: m.verification,
+      }));
+    if (compact.length === 0) return '';
+    return btoa(encodeURIComponent(JSON.stringify(compact)));
+  } catch {
+    return '';
+  }
+};
+
+const decodeMessagesFromUrl = (encoded: string): Message[] => {
+  try {
+    const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
+    if (!Array.isArray(parsed)) return [INITIAL_MESSAGE];
+    const restored: Message[] = parsed.map((item, idx) => ({
+      id: `restored-${idx}-${Date.now()}`,
+      sender: item.s === 'u' ? 'user' : 'agent',
+      text: item.t,
+      timestamp: '',
+      verification: item.v,
+    }));
+    return [INITIAL_MESSAGE, ...restored];
+  } catch {
+    return [INITIAL_MESSAGE];
+  }
+};
 export const SahihAgent: React.FC = () => {
-  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
+  const getInitialUrlState = () => {
+    const params = new URLSearchParams(window.location.search);
+    const threadParam = parseInt(params.get('thread') || '1', 10);
+    const threadNum = isNaN(threadParam) || threadParam < 1 ? 1 : threadParam;
+    const dataParam = params.get('d');
+    const restoredMsgs = dataParam ? decodeMessagesFromUrl(dataParam) : [INITIAL_MESSAGE];
+    return { threadNum, restoredMsgs };
+  };
+
+  const initialUrlState = getInitialUrlState();
+  const [threadId, setThreadId] = useState<number>(initialUrlState.threadNum);
+  const [messages, setMessages] = useState<Message[]>(initialUrlState.restoredMsgs);
   const [input, setInput] = useState<string>('');
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
-  const [activeView, setActiveView] = useState<ActiveView>('chat');
+  const [activeView, setActiveView] = useState<PageView>('chat');
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
   const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
+  const [copiedThread, setCopiedThread] = useState<boolean>(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    params.set('thread', String(threadId));
+    const encoded = encodeMessagesToUrl(messages);
+    if (encoded) {
+      params.set('d', encoded);
+    } else {
+      params.delete('d');
+    }
+    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    window.history.replaceState(null, '', newUrl);
+  }, [threadId, messages]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
@@ -92,6 +151,22 @@ export const SahihAgent: React.FC = () => {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isAnalyzing, activeView]);
+
+  const handleNewThread = () => {
+    const nextThread = threadId + 1;
+    const params = new URLSearchParams();
+    params.set('thread', String(nextThread));
+    window.history.pushState(null, '', `${window.location.pathname}?${params.toString()}`);
+    setThreadId(nextThread);
+    setMessages([INITIAL_MESSAGE]);
+    setActiveView('chat');
+  };
+
+  const handleCopyThreadLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopiedThread(true);
+    setTimeout(() => setCopiedThread(false), 2000);
+  };
 
   const findBestMatch = (query: string): HadithEntry | null => {
     const cleanQuery = query.toLowerCase().replace(/[^\w\s]/g, '');
@@ -118,10 +193,9 @@ export const SahihAgent: React.FC = () => {
 
     return highestScore > 0 ? bestEntry : null;
   };
-
   const analyzeClaim = async (query: string): Promise<Omit<Message, 'id' | 'timestamp'>> => {
     await new Promise((resolve) => setTimeout(resolve, 450));
-    // Check if user is asking about a website or URL
+
     const urlPattern = /(https?:\/\/[^\s]+|[a-zA-Z0-9-]+\.(com|org|net|io|edu|gov|info|co))/i;
     const isSiteQuery =
       urlPattern.test(query) ||
@@ -219,7 +293,6 @@ export const SahihAgent: React.FC = () => {
 
   return (
     <div className="sahih-shell">
-      {/* Slide-out Site NavDrawer */}
       <aside className={`sahih-drawer ${isDrawerOpen ? 'open' : ''}`}>
         <div className="sahih-drawer-header">
           <span>SahihFinder</span>
@@ -235,7 +308,7 @@ export const SahihAgent: React.FC = () => {
 
         <nav className="sahih-drawer-nav">
           <div className="drawer-section-label">Tools</div>
-                {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.map((item) => {
             const IconComponent = item.icon;
             return (
               <a
@@ -249,7 +322,6 @@ export const SahihAgent: React.FC = () => {
               </a>
             );
           })}
-
 
           <div className="drawer-section-label">Information</div>
           <button
@@ -274,13 +346,23 @@ export const SahihAgent: React.FC = () => {
             <Library size={16} />
             <span>Sources</span>
           </button>
+          <button
+            type="button"
+            className={`drawer-link ${activeView === 'contact' ? 'active' : ''}`}
+            onClick={() => {
+              setActiveView('contact');
+              setIsDrawerOpen(false);
+            }}
+          >
+            <Mail size={16} />
+            <span>Contact</span>
+          </button>
         </nav>
       </aside>
 
       {isDrawerOpen && (
         <div className="sahih-drawer-backdrop" onClick={() => setIsDrawerOpen(false)} />
       )}
-      {/* Main Agent Card */}
       <div className="sahih-agent-container">
         <header className="sahih-header">
           <div className="sahih-title-group">
@@ -298,7 +380,10 @@ export const SahihAgent: React.FC = () => {
             </div>
 
             <div>
-              <h2>SahihAgent</h2>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h2>SahihAgent</h2>
+                <span className="thread-badge">Thread #{threadId}</span>
+              </div>
               <p style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Database size={12} /> {hadithDatabase.length} Indexed Narrations
               </p>
@@ -320,6 +405,13 @@ export const SahihAgent: React.FC = () => {
             >
               Sources
             </button>
+            <button
+              type="button"
+              className="sahih-nav-pill"
+              onClick={() => setActiveView(activeView === 'contact' ? 'chat' : 'contact')}
+            >
+              Contact
+            </button>
 
             <button
               type="button"
@@ -332,14 +424,25 @@ export const SahihAgent: React.FC = () => {
             </button>
 
             {activeView === 'chat' && (
-              <button
-                type="button"
-                className="sahih-reset-btn"
-                onClick={() => setMessages([INITIAL_MESSAGE])}
-                title="Clear conversation"
-              >
-                <RotateCcw size={14} /> Reset
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="sahih-icon-btn"
+                  onClick={handleCopyThreadLink}
+                  title="Copy shareable URL for this thread"
+                >
+                  {copiedThread ? <Check size={16} /> : <Share2 size={16} />}
+                </button>
+
+                <button
+                  type="button"
+                  className="sahih-reset-btn"
+                  onClick={handleNewThread}
+                  title="Start a new URL thread (?thread=next)"
+                >
+                  <PlusSquare size={14} /> New Thread
+                </button>
+              </>
             )}
           </div>
         </header>
@@ -405,7 +508,7 @@ export const SahihAgent: React.FC = () => {
               <input
                 type="text"
                 className="sahih-input"
-                placeholder="Paste a Hadith, quote, or claim to verify..."
+                placeholder="Paste a Hadith, quote, or website to verify..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
               />
