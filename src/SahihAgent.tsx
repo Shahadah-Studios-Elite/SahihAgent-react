@@ -181,9 +181,23 @@ export const SahihAgent: React.FC = () => {
   };
 
   const findBestMatch = (query: string): HadithEntry | null => {
-    const cleanQuery = query.toLowerCase().replace(/[^\w\s]/g, '');
-    const entries = hadithDatabase as HadithEntry[];
+    const stopWords = new Set([
+      'is', 'it', 'true', 'that', 'the', 'a', 'an', 'of', 'to', 'in', 'for',
+      'on', 'with', 'did', 'prophet', 'muhammad', 'say', 'said', 'hadith',
+      'quote', 'verify', 'check', 'about', 'what', 'how', 'do', 'i', 'can',
+      'you', 'please', 'tell', 'me', 'this', 'authentic', 'sahih', 'real', 'fake'
+    ]);
 
+    const rawWords = query
+      .toLowerCase()
+      .replace(/[^\w\s]/g, '')
+      .split(/\s+/)
+      .filter((w) => w && !stopWords.has(w));
+
+    const cleanQuery = rawWords.join(' ');
+    if (!cleanQuery) return null;
+
+    const entries = hadithDatabase as HadithEntry[];
     let bestEntry: HadithEntry | null = null;
     let highestScore = 0;
 
@@ -191,8 +205,13 @@ export const SahihAgent: React.FC = () => {
       let score = 0;
 
       for (const keyword of entry.keywords) {
-        const cleanKeyword = keyword.toLowerCase();
-        if (cleanQuery.includes(cleanKeyword)) {
+        const cleanKeyword = keyword
+          .toLowerCase()
+          .split(/\s+/)
+          .filter((w) => w && !stopWords.has(w))
+          .join(' ');
+
+        if (cleanKeyword && cleanQuery.includes(cleanKeyword)) {
           score += cleanKeyword.split(' ').length * 2;
         }
       }
@@ -205,6 +224,7 @@ export const SahihAgent: React.FC = () => {
 
     return highestScore > 0 ? bestEntry : null;
   };
+
   const analyzeClaim = async (query: string): Promise<Omit<Message, 'id' | 'timestamp'>> => {
     await new Promise((resolve) => setTimeout(resolve, 450));
 
