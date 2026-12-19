@@ -1,6 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import Markdown from 'react-markdown';
-import { UserButton, useUser, useClerk } from '@clerk/clerk-react';
 import {
   ShieldCheck,
   AlertTriangle,
@@ -27,6 +25,8 @@ import {
 import hadithDatabase from './hadiths.json';
 import AboutSources, { PageView } from './about-sources';
 import './SahihAgent.css';
+import Markdown from 'react-markdown';
+import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/clerk-react';
 
 type VerificationStatus = 'SAHIH / VERIFIED' | 'NEEDS CONTEXT' | 'FABRICATED / UNVERIFIED';
 
@@ -54,116 +54,69 @@ interface Message {
   text: string;
   timestamp: string;
   verification?: VerificationResult;
-  matchedIndex?: number;
 }
+
 const INITIAL_MESSAGE: Message = {
   id: 'welcome-1',
   sender: 'agent',
-  text: `As-salamu alaykum! I am SahihAgent. Paste a quote, Hadith, or viral Islamic claim below, and I will cross-reference its authenticity against our ${hadithDatabase.length}-entry scholar-curated database.`,
+  text: `As-salamu alaykum! I am SahihAgent. Paste a quote, Hadith, or viral Islamic claim below, and I will cross-reference its authenticity against our ${hadithDatabase.length}-entry scholar-curated data.`,
   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
 };
 
 const SAMPLE_PROMPTS = [
   'Check: "Rijal al-Fajr movement"',
-  'How to perform Wudu',
   'Verify: "Actions are judged by intentions"',
+  'Verify: "Paradise lies under the feet of mothers"',
 ];
 
 const NAV_ITEMS = [
-  { label: 'Searcher', icon: Search, href: 'https://sahihfinder.com/searcher' },
-  { label: 'Checker', icon: CheckCircle2, href: 'https://sahihfinder.com/checker', active: true },
-  { label: 'Tasbih Counter', icon: Compass, href: 'https://sahihfinder.com/tasbih' },
-  { label: 'Hadith Jumper', icon: BookOpen, href: 'https://sahihfinder.com/jumper' },
+  { label: 'Searcher', icon: Search, href: 'https://www.sahihfinder.com/searcher' },
+  { label: 'Checker', icon: CheckCircle2, href: 'https://www.sahihfinder.com/checker', active: true },
+  { label: 'Tasbih Counter', icon: Compass, href: 'https://www.sahihfinder.com/tasbih' },
+  { label: 'Hadith Jumper', icon: BookOpen, href: 'https://www.sahihfinder.com/jumper' },
   { label: 'Labs', icon: FlaskConical, href: 'https://labs.sahihfinder.com' },
-  { label: 'Devs', icon: Terminal, href: 'https://sahihfinder.com/developers' },
+  { label: 'Devs', icon: Terminal, href: 'https://www.sahihfinder.com/developers' },
 ];
 
-const serializeThreadToUrl = (msgs: Message[]): string => {
-  const tokens: string[] = [];
-
-  for (let i = 0; i < msgs.length; i++) {
-    const msg = msgs[i];
-    if (msg.sender === 'user') {
-      const nextMsg = msgs[i + 1];
-      if (nextMsg && nextMsg.sender === 'agent' && nextMsg.matchedIndex !== undefined) {
-        tokens.push(String(nextMsg.matchedIndex));
-        i++;
-      } else {
-        tokens.push(`q:${encodeURIComponent(msg.text)}`);
-        if (nextMsg && nextMsg.sender === 'agent') i++;
-      }
-    }
+const encodeMessagesToUrl = (msgs: Message[]): string => {
+  try {
+    const compact = msgs
+      .filter((m) => m.id !== 'welcome-1')
+      .map((m) => ({
+        s: m.sender === 'user' ? 'u' : 'a',
+        t: m.text,
+        v: m.verification,
+      }));
+    if (compact.length === 0) return '';
+    return btoa(encodeURIComponent(JSON.stringify(compact)));
+  } catch {
+    return '';
   }
-
-  return tokens.join(',');
-};
-const restoreThreadFromUrl = (raw: string): Message[] => {
-  if (!raw) return [INITIAL_MESSAGE];
-  const entries = hadithDatabase as HadithEntry[];
-  const restored: Message[] = [INITIAL_MESSAGE];
-
-  raw.split(',').forEach((token, idx) => {
-    if (token.startsWith('q:')) {
-      const userText = decodeURIComponent(token.slice(2));
-      restored.push({
-        id: `u-${idx}`,
-        sender: 'user',
-        text: userText,
-        timestamp: '',
-      });
-      restored.push({
-        id: `a-${idx}`,
-        sender: 'agent',
-        text: 'This exact narration is not yet indexed in our offline database. Please cross-check unknown quotes against primary collections before sharing.',
-        timestamp: '',
-        verification: {
-          status: 'NEEDS CONTEXT',
-          badgeClass: 'status-caution',
-          sources: ['SahihFinder Offline Index (No Direct Match)'],
-          sanadNote: 'Try searching with core keywords from the narration.',
-        },
-      });
-    } else {
-      const entryIdx = parseInt(token, 10);
-      const entry = entries[entryIdx];
-      if (entry) {
-        restored.push({
-          id: `u-${idx}`,
-          sender: 'user',
-          text: `Verify: "${entry.claimTitle}"`,
-          timestamp: '',
-        });
-        restored.push({
-          id: `a-${idx}`,
-          sender: 'agent',
-          text: entry.summary,
-          timestamp: '',
-          verification: {
-            status: entry.status,
-            badgeClass: entry.badgeClass,
-            sources: entry.sources,
-            sanadNote: entry.sanadNote,
-          },
-          matchedIndex: entryIdx,
-        });
-      }
-    }
-  });
-
-  return restored;
 };
 
+const decodeMessagesFromUrl = (encoded: string): Message[] => {
+  try {
+    const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
+    if (!Array.isArray(parsed)) return [INITIAL_MESSAGE];
+    const restored: Message[] = parsed.map((item, idx) => ({
+      id: `restored-${idx}-${Date.now()}`,
+      sender: item.s === 'u' ? 'user' : 'agent',
+      text: item.t,
+      timestamp: '',
+      verification: item.v,
+    }));
+    return [INITIAL_MESSAGE, ...restored];
+  } catch {
+    return [INITIAL_MESSAGE];
+  }
+};
 export const SahihAgent: React.FC = () => {
-  const { user } = useUser();
-    const { openSignIn, redirectToSignIn } = useClerk();
-
-
   const getInitialUrlState = () => {
     const params = new URLSearchParams(window.location.search);
     const threadParam = parseInt(params.get('thread') || '1', 10);
     const threadNum = isNaN(threadParam) || threadParam < 1 ? 1 : threadParam;
-    const hParam = params.get('h');
-    const restoredMsgs = hParam ? restoreThreadFromUrl(hParam) : [INITIAL_MESSAGE];
+    const dataParam = params.get('d');
+    const restoredMsgs = dataParam ? decodeMessagesFromUrl(dataParam) : [INITIAL_MESSAGE];
     return { threadNum, restoredMsgs };
   };
 
@@ -176,16 +129,16 @@ export const SahihAgent: React.FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
   const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
   const [copiedThread, setCopiedThread] = useState<boolean>(false);
-  const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     params.set('thread', String(threadId));
-    const compact = serializeThreadToUrl(messages);
-    if (compact) {
-      params.set('h', compact);
+    const encoded = encodeMessagesToUrl(messages);
+    if (encoded) {
+      params.set('d', encoded);
     } else {
-      params.delete('h');
+      params.delete('d');
     }
     const newUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, '', newUrl);
@@ -217,28 +170,14 @@ export const SahihAgent: React.FC = () => {
     setTimeout(() => setCopiedThread(false), 2000);
   };
 
-  const handleCopyResult = (msg: Message) => {
-    const cleanBody = msg.text.replace(/\*\*/g, '').replace(/\*/g, '');
-    const verificationBlock = msg.verification
-      ? `\n\nStatus: ${msg.verification.status}\nSources:\n${msg.verification.sources
-          .map((s) => `• ${s}`)
-          .join('\n')}`
-      : '';
-    const formatted = `${cleanBody}${verificationBlock}\n\n— Verified via SahihFinder.com`;
-
-    navigator.clipboard.writeText(formatted);
-    setCopiedMsgId(msg.id);
-    setTimeout(() => setCopiedMsgId(null), 2000);
-  };
-  const findBestMatch = (query: string): { entry: HadithEntry; index: number } | null => {
+  const findBestMatch = (query: string): HadithEntry | null => {
     const cleanQuery = query.toLowerCase().replace(/[^\w\s]/g, '');
     const entries = hadithDatabase as HadithEntry[];
 
     let bestEntry: HadithEntry | null = null;
-    let bestIndex = -1;
     let highestScore = 0;
 
-    entries.forEach((entry, idx) => {
+    for (const entry of entries) {
       let score = 0;
 
       for (const keyword of entry.keywords) {
@@ -251,13 +190,11 @@ export const SahihAgent: React.FC = () => {
       if (score > highestScore) {
         highestScore = score;
         bestEntry = entry;
-        bestIndex = idx;
       }
-    });
+    }
 
-    return highestScore > 0 && bestEntry ? { entry: bestEntry, index: bestIndex } : null;
+    return highestScore > 0 ? bestEntry : null;
   };
-
   const analyzeClaim = async (query: string): Promise<Omit<Message, 'id' | 'timestamp'>> => {
     await new Promise((resolve) => setTimeout(resolve, 450));
 
@@ -273,7 +210,7 @@ export const SahihAgent: React.FC = () => {
 
       return {
         sender: 'agent',
-        text: `SahihAgent does not issue blanket approvals for external websites. Before trusting content from **${targetSite}**, verify its individual quotes and citations directly against primary classical collections.`,
+        text: `SahihAgent does not issue blanket approvals for external websites. Before trusting content from ${targetSite}, verify its individual quotes and citations directly against primary classical collections.`,
         verification: {
           status: 'NEEDS CONTEXT',
           badgeClass: 'status-caution',
@@ -293,20 +230,19 @@ export const SahihAgent: React.FC = () => {
     if (match) {
       return {
         sender: 'agent',
-        text: match.entry.summary,
+        text: match.summary,
         verification: {
-          status: match.entry.status,
-          badgeClass: match.entry.badgeClass,
-          sources: match.entry.sources,
-          sanadNote: match.entry.sanadNote,
+          status: match.status,
+          badgeClass: match.badgeClass,
+          sources: match.sources,
+          sanadNote: match.sanadNote,
         },
-        matchedIndex: match.index,
       };
     }
 
     return {
       sender: 'agent',
-      text: 'This exact narration is not yet indexed in our offline database. Please cross-check unknown quotes against primary collections like **Sahih al-Bukhari**, **Sahih Muslim**, or our **Scholarly Sources** page before sharing.',
+      text: 'This exact narration is not yet indexed in our offline database. Please cross-check unknown quotes against primary collections like Sahih al-Bukhari, Sahih Muslim, or our Scholarly Sources page before sharing.',
       verification: {
         status: 'NEEDS CONTEXT',
         badgeClass: 'status-caution',
@@ -356,6 +292,7 @@ export const SahihAgent: React.FC = () => {
         return <XCircle size={14} />;
     }
   };
+
   return (
     <div className="sahih-shell">
       <aside className={`sahih-drawer ${isDrawerOpen ? 'open' : ''}`}>
@@ -428,7 +365,6 @@ export const SahihAgent: React.FC = () => {
       {isDrawerOpen && (
         <div className="sahih-drawer-backdrop" onClick={() => setIsDrawerOpen(false)} />
       )}
-
       <div className="sahih-agent-container">
         <header className="sahih-header">
           <div className="sahih-title-group">
@@ -457,37 +393,6 @@ export const SahihAgent: React.FC = () => {
           </div>
 
           <div className="sahih-header-actions">
-                                    {!user ? (
-              <button
-                type="button"
-                className="clerk-signin-btn"
-                onClick={() => {
-                  try {
-                    openSignIn();
-                  } catch {
-                    redirectToSignIn();
-                  }
-                }}
-              >
-                Sign In
-              </button>
-            ) : (
-
-              <UserButton
-                appearance={{
-                  elements: {
-                    avatarBox: {
-                      width: '30px',
-                      height: '30px',
-                      border: '1.5px solid #e5a93c',
-                    },
-                  },
-                }}
-              />
-            )}
-
-
-
             <button
               type="button"
               className="sahih-nav-pill"
@@ -509,6 +414,27 @@ export const SahihAgent: React.FC = () => {
             >
               Contact
             </button>
+            <SignedOut>
+              <SignInButton mode="modal">
+                <button type="button" className="clerk-signin-btn">
+                  Sign In
+                </button>
+              </SignInButton>
+            </SignedOut>
+
+            <SignedIn>
+              <UserButton
+                appearance={{
+                  elements: {
+                    avatarBox: {
+                      width: '30px',
+                      height: '30px',
+                      border: '1.5px solid #e5a93c',
+                    },
+                  },
+                }}
+              />
+            </SignedIn>
 
             <button
               type="button"
@@ -543,6 +469,7 @@ export const SahihAgent: React.FC = () => {
             )}
           </div>
         </header>
+
         {activeView !== 'chat' ? (
           <AboutSources view={activeView} onSwitchView={setActiveView} />
         ) : (
@@ -552,8 +479,9 @@ export const SahihAgent: React.FC = () => {
                 <div key={msg.id} className={`message-wrapper ${msg.sender}`}>
                   <div className="message-bubble">
                     <div className="sahih-markdown">
-                      <Markdown>{msg.text}</Markdown>
-                    </div>
+  <Markdown>{msg.text}</Markdown>
+</div>
+
 
                     {msg.verification && (
                       <div className="verification-card">
@@ -569,49 +497,6 @@ export const SahihAgent: React.FC = () => {
                             <li key={idx}>{src}</li>
                           ))}
                         </ul>
-
-                        <div className="verification-footer">
-                          <button
-                            type="button"
-                            className="copy-result-btn"
-                            onClick={() => handleCopyResult(msg)}
-                          >
-                            {copiedMsgId === msg.id ? (
-                              <>
-                                <svg
-                                  width="14"
-                                  height="14"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2.4"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                >
-                                  <polyline points="20 6 9 17 4 12" />
-                                </svg>
-                                Copied!
-                              </>
-                            ) : (
-                              <>
-                                <svg
-                                  width="14"
-                                  height="14"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2.2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                >
-                                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                                </svg>
-                                Copy Result
-                              </>
-                            )}
-                          </button>
-                        </div>
                       </div>
                     )}
                   </div>
