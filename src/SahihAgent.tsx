@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Markdown from 'react-markdown';
-import { SignInButton, UserButton, useUser } from '@clerk/clerk-react';
+import { UserButton, useUser, useClerk } from '@clerk/clerk-react';
 import {
   ShieldCheck,
   AlertTriangle,
@@ -155,6 +155,7 @@ const restoreThreadFromUrl = (raw: string): Message[] => {
 
 export const SahihAgent: React.FC = () => {
   const { user } = useUser();
+  const { openSignIn } = useClerk();
 
   const getInitialUrlState = () => {
     const params = new URLSearchParams(window.location.search);
@@ -455,12 +456,14 @@ export const SahihAgent: React.FC = () => {
           </div>
 
           <div className="sahih-header-actions">
-            {!user ? (
-              <SignInButton mode="modal">
-                <button type="button" className="clerk-signin-btn">
-                  Sign In
-                </button>
-              </SignInButton>
+                          {!user ? (
+              <button
+                type="button"
+                className="clerk-signin-btn"
+                onClick={() => openSignIn()}
+              >
+                Sign In
+              </button>
             ) : (
               <UserButton
                 appearance={{
@@ -474,6 +477,8 @@ export const SahihAgent: React.FC = () => {
                 }}
               />
             )}
+
+
 
             <button
               type="button"
