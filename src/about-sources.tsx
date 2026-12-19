@@ -67,7 +67,7 @@ export const AboutSources: React.FC<AboutSourcesProps> = ({ view, onSwitchView }
         <div className="sahih-info-card">
           <h3>About SahihFinder & SahihAgent</h3>
           <p>
-            <strong>SahihFinder</strong> is a dedicated platform built by <strong>Jumper Labs Devs</strong> and{' '}
+            <strong>SahihFinder</strong> is a dedicated platform built by{' '}
             <strong>Shahadah Studios Elite</strong> to help Muslims verify Islamic quotes, narrations, and viral
             claims circulating online.
           </p>
@@ -137,7 +137,7 @@ export const AboutSources: React.FC<AboutSourcesProps> = ({ view, onSwitchView }
           <h3>Contact SahihFinder</h3>
           <p>
             Have a viral quote you want our scholar to review, spotted a typo, or want to collaborate with{' '}
-            <strong>Jumper Labs Devs</strong>? Reach out directly via email:
+            <strong>Shahadah Studios Elite</strong>? Reach out directly via email:
           </p>
 
           <div className="sahih-contact-box">
