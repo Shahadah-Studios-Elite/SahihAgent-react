@@ -519,5 +519,57 @@
     ],
     "sanadNote": "Authenticated by Al-Albani and Shu'ayb al-Arna'ut via Aisha."
   }
+  ,{
+    "id": "how-to-wudu-guide",
+    "keywords": ["how to do wudu", "wudu", "ablution", "perform wudu", "steps of wudu", "how to make wudu"],
+    "claimTitle": "How to Perform Wudu (Ablution)",
+    "summary": "Step-by-step guide to performing Wudu according to authentic Sunnah:\n\n1. Make the intention (Niyyah) in your heart and say 'Bismillah'.\n2. Wash both hands up to the wrists three times.\n3. Rinse your mouth and sniff water into your nose and blow it out three times.\n4. Wash your entire face from hairline to chin and ear to ear three times.\n5. Wash your right arm from fingertips up to and including the elbow three times, then the left arm three times.\n6. Wipe your head once with wet hands from front to back and back to front, then wipe the inside and outside of your ears.\n7. Wash your right foot up to and including the ankle three times, then your left foot three times.",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 159 (Description of the Prophet's ﷺ Wudu)",
+      "Sahih Muslim — Hadith 226"
+    ],
+    "sanadNote": "Authentic Sunnah method; consult your local scholar or Madhhab notes for minor details (such as wiping a quarter vs. the full head)."
+  },
+  {
+    "id": "how-to-ghusl-guide",
+    "keywords": ["how to do ghusl", "ghusl", "ritual bath", "major impurity", "janabah", "how to take ghusl"],
+    "claimTitle": "How to Perform Ghusl (Full Ritual Bath)",
+    "summary": "Step-by-step guide to performing complete Ghusl according to authentic Sunnah:\n\n1. Make the intention (Niyyah) in your heart to purify yourself and say 'Bismillah'.\n2. Wash both hands three times, then wash your private parts with your left hand.\n3. Perform a complete Wudu as you would for prayer.\n4. Pour water over your head three times, rubbing your fingers through the roots of your hair so water reaches the scalp.\n5. Pour water over your entire body, starting with the right side and then the left side, ensuring no dry spot remains.",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 248 (Hadith of Aisha on Ghusl)",
+      "Sahih Muslim — Hadith 316"
+    ],
+    "sanadNote": "Authentic Sunnah method; obligatory pillars (Fard) include intention and washing the entire body without leaving dry spots."
+  },
+  {
+    "id": "how-to-tayammum-guide",
+    "keywords": ["how to do tayammum", "tayammum", "dry ablution", "no water wudu", "sand ablution"],
+    "claimTitle": "How to Perform Tayammum (Dry Ablution)",
+    "summary": "When water is unavailable or harmful to use due to illness, perform Tayammum as follows:\n\n1. Make the intention (Niyyah) in your heart and say 'Bismillah'.\n2. Strike clean earth, sand, or dust lightly once with both palms and blow off any excess dust.\n3. Wipe your entire face once with both hands.\n4. Wipe the back of your right hand with your left palm, and the back of your left hand with your right palm.",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 338 (Hadith of Ammar ibn Yasir)",
+      "Sahih Muslim — Hadith 368"
+    ],
+    "sanadNote": "Authentic Sunnah method; invalidated by the same things that break Wudu or when water becomes available again."
+  },
+  {
+    "id": "five-daily-prayers-guide",
+    "keywords": ["how to pray", "five daily prayers", "rakah", "rakahs", "fajr dhuhr asr maghrib isha", "salat"],
+    "claimTitle": "The 5 Daily Prayers (Salat) & Rak'ah Counts",
+    "summary": "The five obligatory daily prayers and their fard (obligatory) Rak'ah counts:\n\n1. Fajr (Dawn): 2 Rak'ahs (recited aloud)\n2. Dhuhr (Midday): 4 Rak'ahs (recited silently)\n3. Asr (Afternoon): 4 Rak'ahs (recited silently)\n4. Maghrib (Sunset): 3 Rak'ahs (first 2 aloud, 3rd silently)\n5. Isha (Night): 4 Rak'ahs (first 2 aloud, last 2 silently)",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Sahih al-Bukhari — Hadith 350",
+      "Sahih Muslim — Hadith 685"
+    ],
+    "sanadNote": "Established by Mutawatir practice of the Muslim Ummah; check with your local Masjid or scholar for Sunnah Rawatib rak'ahs."
+  }
 
 ]
