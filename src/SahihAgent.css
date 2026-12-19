@@ -801,3 +801,19 @@ body.dark .sahih-input:focus,
 [data-theme="dark"] .sahih-markdown code {
   background: rgba(255, 255, 255, 0.12);
 }
+.clerk-signin-btn {
+  background-color: var(--sf-gold-accent);
+  color: #ffffff;
+  border: none;
+  padding: 0.38rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.clerk-signin-btn:hover {
+  opacity: 0.9;
+}
