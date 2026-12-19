@@ -68,12 +68,12 @@ const SAMPLE_PROMPTS = [
 ];
 
 const NAV_ITEMS = [
-  { label: 'Searcher', icon: Search, href: 'https://sahihfinder.com' },
-  { label: 'Checker', icon: CheckCircle2, href: 'https://sahihfinder.com', active: true },
-  { label: 'Tasbih Counter', icon: Compass, href: 'https://sahihfinder.com' },
-  { label: 'Hadith Jumper', icon: BookOpen, href: 'https://sahihfinder.com' },
-  { label: 'Labs', icon: FlaskConical, href: 'https://sahihfinder.com' },
-  { label: 'Devs', icon: Terminal, href: 'https://sahihfinder.com' },
+  { label: 'Searcher', icon: Search, href: 'https://www.sahihfinder.com/searcher' },
+  { label: 'Checker', icon: CheckCircle2, href: 'https://www.sahihfinder.com/checker', active: true },
+  { label: 'Tasbih Counter', icon: Compass, href: 'https://www.sahihfinder.com/tasbih' },
+  { label: 'Hadith Jumper', icon: BookOpen, href: 'https://www.sahihfinder.com/jumper' },
+  { label: 'Labs', icon: FlaskConical, href: 'https://labs.sahihfinder.com' },
+  { label: 'Devs', icon: Terminal, href: 'https://www.sahihfinder.com/developers' },
 ];
 
 const encodeMessagesToUrl = (msgs: Message[]): string => {
