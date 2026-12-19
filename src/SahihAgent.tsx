@@ -164,6 +164,15 @@ export const SahihAgent: React.FC = () => {
     setMessages([INITIAL_MESSAGE]);
     setActiveView('chat');
   };
+  const switchThread = (targetId: number) => {
+    if (targetId < 1) return;
+    const params = new URLSearchParams();
+    params.set('thread', String(targetId));
+    window.history.pushState(null, '', `${window.location.pathname}?${params.toString()}`);
+    setThreadId(targetId);
+    setMessages([INITIAL_MESSAGE]);
+    setActiveView('chat');
+  };
 
   const handleCopyThreadLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -385,7 +394,28 @@ export const SahihAgent: React.FC = () => {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <h2>SahihAgent</h2>
-                <span className="thread-badge">Thread #{threadId}</span>
+                               <span className="thread-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  {threadId > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => switchThread(threadId - 1)}
+                      style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', padding: 0, fontWeight: 800 }}
+                      title="Previous Thread"
+                    >
+                      ‹
+                    </button>
+                  )}
+                  Thread #{threadId}
+                  <button
+                    type="button"
+                    onClick={() => switchThread(threadId + 1)}
+                    style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', padding: 0, fontWeight: 800 }}
+                    title="Next Thread"
+                  >
+                    ›
+                  </button>
+                </span>
+
               </div>
               <p style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Database size={12} /> {hadithDatabase.length} Indexed Narrations
