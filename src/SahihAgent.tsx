@@ -26,6 +26,7 @@ import hadithDatabase from './hadiths.json';
 import AboutSources, { PageView } from './about-sources';
 import './SahihAgent.css';
 import Markdown from 'react-markdown';
+import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/clerk-react';
 
 type VerificationStatus = 'SAHIH / VERIFIED' | 'NEEDS CONTEXT' | 'FABRICATED / UNVERIFIED';
 
@@ -413,6 +414,27 @@ export const SahihAgent: React.FC = () => {
             >
               Contact
             </button>
+            <SignedOut>
+              <SignInButton mode="modal">
+                <button type="button" className="clerk-signin-btn">
+                  Sign In
+                </button>
+              </SignInButton>
+            </SignedOut>
+
+            <SignedIn>
+              <UserButton
+                appearance={{
+                  elements: {
+                    avatarBox: {
+                      width: '30px',
+                      height: '30px',
+                      border: '1.5px solid #e5a93c',
+                    },
+                  },
+                }}
+              />
+            </SignedIn>
 
             <button
               type="button"
