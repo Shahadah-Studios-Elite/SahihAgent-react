@@ -512,9 +512,14 @@ export const SahihAgent: React.FC = () => {
               {messages.map((msg) => (
                 <div key={msg.id} className={`message-wrapper ${msg.sender}`}>
                   <div className="message-bubble">
-                    <div className="sahih-markdown">
-  <Markdown>{msg.text}</Markdown>
-</div>
+                                        <div className="sahih-markdown">
+                      <Markdown>
+                        {msg.id === 'welcome-1' && isSignedIn && user
+                          ? `As-salamu alaykum, **${user.firstName || user.username || 'Friend'}**! I am SahihAgent. Paste a quote, Hadith, or viral Islamic claim below, and I will cross-reference its authenticity against our ${hadithDatabase.length}-entry scholar-curated database.`
+                          : msg.text}
+                      </Markdown>
+                    </div>
+
 
 
                     {msg.verification && (
