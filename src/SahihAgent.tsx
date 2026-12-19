@@ -111,7 +111,7 @@ const decodeMessagesFromUrl = (encoded: string): Message[] => {
   }
 };
 export const SahihAgent: React.FC = () => {
-    const { isLoaded, isSignedIn } = useUser();
+     const { isLoaded, isSignedIn, user } = useUser();
   const getInitialUrlState = () => {
     const params = new URLSearchParams(window.location.search);
     const threadParam = parseInt(params.get('thread') || '1', 10);
