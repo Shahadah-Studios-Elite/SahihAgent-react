@@ -854,3 +854,42 @@ body.dark .sahih-input:focus,
     overflow-x: auto;
   }
 }
+@media (min-width: 781px) {
+  .sahih-agent-container {
+    max-width: 920px;
+    width: 94%;
+    height: min(680px, 90vh);
+    margin: 1.5rem auto;
+  }
+
+  .sahih-header {
+    padding: 0.95rem 1.35rem;
+  }
+
+  .sahih-header-actions {
+    gap: 0.5rem;
+  }
+
+  .quick-prompts {
+    padding: 0.7rem 1.35rem;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .sahih-messages::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sahih-messages::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sahih-messages::-webkit-scrollbar-thumb {
+    background: rgba(17, 75, 50, 0.25);
+    border-radius: 999px;
+  }
+
+  [data-theme="dark"] .sahih-messages::-webkit-scrollbar-thumb {
+    background: rgba(229, 169, 60, 0.3);
+  }
+}
