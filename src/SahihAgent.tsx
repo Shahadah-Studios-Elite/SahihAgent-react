@@ -515,7 +515,7 @@ export const SahihAgent: React.FC = () => {
                                         <div className="sahih-markdown">
                       <Markdown>
                         {msg.id === 'welcome-1' && isSignedIn && user
-                          ? `As-salamu alaykum, **${user.firstName || user.username || 'Friend'}**! I am SahihAgent. Paste a quote, Hadith, or viral Islamic claim below, and I will cross-reference its authenticity against our ${hadithDatabase.length}-entry scholar-curated database.`
+                          ? `As-salamu alaykum, **${user.firstName || user.username || 'Friend'}**! I am SahihAgent. Paste a quote, Hadith, or viral Islamic claim below, and I will cross-reference its authenticity against our ${hadithDatabase.length}-entry scholar-curated info.`
                           : msg.text}
                       </Markdown>
                     </div>
