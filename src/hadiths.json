@@ -570,6 +570,18 @@
       "Sahih Muslim — Hadith 685"
     ],
     "sanadNote": "Established by Mutawatir practice of the Muslim Ummah; check with your local Masjid or scholar for Sunnah Rawatib rak'ahs."
+  }, {
+    "id": "salam-response",
+    "keywords": ["salam", "hi", "hello", "yo"],
+    "claimTitle": "Salam",
+    "summary": "Assalamualykum there! I'm SahihAgent, SahihFinders AI chatbot for islam! Ask me a question! Plus I will answer!",
+    "status": "SAHIH / VERIFIED",
+    "badgeClass": "status-sahih",
+    "sources": [
+      "Salam..."
+     
+    ],
+    "sanadNote": "Salam! I'm SahihAgent! Ask me a question! "
   }
 
 
